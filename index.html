@@ -1,178 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Do You Like Me?</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
-            margin: 0;
-            overflow: hidden;
-        }
-        
-        .container {
-            text-align: center;
-            background-color: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            position: relative;
-            max-width: 90%;
-            width: 400px;
-        }
-        
-        h1 {
-            color: #ff6b6b;
-            margin-bottom: 30px;
-            font-size: 28px;
-        }
-        
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        
-        button {
-            padding: 12px 30px;
-            font-size: 18px;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.3s, background-color 0.3s;
-            font-weight: bold;
-        }
-        
-        #yesBtn {
-            background-color: #4cd964;
-            color: white;
-            box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3);
-        }
-        
-        #yesBtn:hover {
-            background-color: #3cb054;
-            transform: scale(1.05);
-        }
-        
-        #noBtn {
-            background-color: #ff3b30;
-            color: white;
-            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.3);
-            position: relative;
-            transition: all 0.5s ease;
-        }
-        
-        .heart {
-            position: absolute;
-            font-size: 24px;
-            opacity: 0;
-            color: #ff6b6b;
-            pointer-events: none;
-            z-index: 10;
-            animation: floatUp 2s forwards;
-        }
-        
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100px);
-                opacity: 0;
-            }
-        }
-        
-        .message {
-            margin-top: 30px;
-            font-size: 24px;
-            font-weight: bold;
-            color: #ff6b6b;
-            opacity: 0;
-            transition: opacity 1s;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do You Like Me?</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background-color: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      position: relative;
+      max-width: 90%;
+      width: 400px;
+    }
+
+    h1 {
+      color: #ff6b6b;
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s, background-color 0.3s;
+      font-weight: bold;
+    }
+
+    #yesBtn {
+      background-color: #4cd964;
+      color: white;
+      box-shadow: 0 4px 10px rgba(76, 217, 100, 0.3);
+    }
+
+    #yesBtn:hover {
+      background-color: #3cb054;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background-color: #ff3b30;
+      color: white;
+      box-shadow: 0 4px 10px rgba(255, 59, 48, 0.3);
+      position: relative;
+      transition: all 0.5s ease;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0;
+      color: #ff6b6b;
+      pointer-events: none;
+      z-index: 10;
+      animation: floatUp 2s forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px);
+        opacity: 0;
+      }
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff6b6b;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    #ivyPic {
+      display: none;
+      margin-top: 20px;
+      border-radius: 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Do you like me? 😊</h1>
-        <div class="buttons">
-            <button id="yesBtn">YES</button>
-            <button id="noBtn">NO</button>
-        </div>
-        <div id="message" class="message">Yay! I like you too! 💖</div>
+  <div class="container">
+    <h1>Do you like me? 😊</h1>
+    <div class="buttons">
+      <button id="yesBtn">YES</button>
+      <button id="noBtn">NO</button>
     </div>
+    <div id="message" class="message">Yay! I like you too! 💖</div>
+    <img id="nasukoPic" src="cute.jfif" alt="Nasuko" width="300" height="400" border-radius="15px">
+    <img id="ivyPic" src="ivy.jpg.jfif" alt="Ivy" width="300" height="400">
+  </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const yesBtn = document.getElementById('yesBtn');
-            const noBtn = document.getElementById('noBtn');
-            const message = document.getElementById('message');
-            const container = document.querySelector('.container');
-            
-            function getRandomPosition() {
-                const containerRect = container.getBoundingClientRect();
-                const buttonRect = noBtn.getBoundingClientRect();
-                
-                const maxX = containerRect.width - buttonRect.width - 20;
-                const maxY = containerRect.height - buttonRect.height - 20;
-                
-                const randomX = Math.floor(Math.random() * maxX);
-                const randomY = Math.floor(Math.random() * maxY);
-                
-                return { x: randomX, y: randomY };
-            }
-            
-            function moveButton() {
-                const newPos = getRandomPosition();
-                noBtn.style.position = 'absolute';
-                noBtn.style.left = `${newPos.x}px`;
-                noBtn.style.top = `${newPos.y}px`;
-            }
-            
-            function createHeart(x, y) {
-                const heart = document.createElement('div');
-                heart.classList.add('heart');
-                heart.innerHTML = '❤️';
-                heart.style.left = `${x}px`;
-                heart.style.top = `${y}px`;
-                document.body.appendChild(heart);
-                
-                setTimeout(() => {
-                    heart.remove();
-                }, 2000);
-            }
-            
-            noBtn.addEventListener('mouseover', moveButton);
-            noBtn.addEventListener('touchstart', moveButton);
-            
-            noBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                moveButton();
-            });
-            
-            yesBtn.addEventListener('click', function() {
-                message.style.opacity = '1';
-                yesBtn.style.transform = 'scale(1.2)';
-                
-                for (let i = 0; i < 15; i++) {
-                    setTimeout(() => {
-                        const x = Math.random() * window.innerWidth;
-                        const y = Math.random() * window.innerHeight;
-                        createHeart(x, y);
-                    }, i * 200);
-                }
-                
-                noBtn.style.display = 'none';
-            });
-        });
-    </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const message = document.getElementById('message');
+      const container = document.querySelector('.container');
+      const nasukoPic = document.getElementById('nasukoPic');
+      const ivyPic = document.getElementById('ivyPic');
+
+      function getRandomPosition() {
+        const containerRect = container.getBoundingClientRect();
+        const buttonRect = noBtn.getBoundingClientRect();
+        
+        const maxX = containerRect.width - buttonRect.width - 20;
+        const maxY = containerRect.height - buttonRect.height - 20;
+        
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+        
+        return { x: randomX, y: randomY };
+      }
+      
+      function moveButton() {
+        const newPos = getRandomPosition();
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = `${newPos.x}px`;
+        noBtn.style.top = `${newPos.y}px`;
+      }
+      
+      function createHeart(x, y) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+          heart.remove();
+        }, 2000);
+      }
+      
+      noBtn.addEventListener('mouseover', moveButton);
+      noBtn.addEventListener('touchstart', moveButton);
+      
+      noBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        moveButton();
+      });
+      
+      yesBtn.addEventListener('click', function() {
+        message.style.opacity = '1';
+        yesBtn.style.transform = 'scale(1.2)';
+        
+        for (let i = 0; i < 15; i++) {
+          setTimeout(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createHeart(x, y);
+          }, i * 200);
+        }
+        
+        noBtn.style.display = 'none';
+
+        // tagoam ag 
+        nasukoPic.style.display = 'none';
+        ivyPic.style.display = 'block';
+      });
+    });
+  </script>
 </body>
 </html>
